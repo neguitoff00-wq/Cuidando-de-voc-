@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel da Igreja - Gestão e Versículos</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; text-align: center; }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        button { padding: 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; color: white; }
+        .btn-verse { background: #3498db; }
+        .btn-invite { background: #27ae60; }
+        .btn-bday { background: #f1c40f; color: #333; }
+        .btn-welcome { background: #8e44ad; }
+        .card { border: 1px solid #ddd; padding: 15px; border-radius: 8px; margin-top: 20px; }
+        textarea { width: 100%; height: 80px; margin-top: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>⛪ Gestão da Igreja</h2>
+    
+    <div class="menu-grid">
+        <button class="btn-verse" onclick="shareVerse()">📖 Enviar Versículo</button>
+        <button class="btn-invite" onclick="shareInvite()">📅 Convite Culto</button>
+        <button class="btn-bday" onclick="shareBday()">🎂 Aniversariantes</button>
+        <button class="btn-welcome" onclick="shareWelcome()">🤝 Boas-Vindas</button>
+    </div>
+
+    <div class="card">
+        <h3>Lista de Membros</h3>
+        <ul id="memberList">
+            <li>João Silva - (11) 99999-0000</li>
+            <li>Maria Souza - (11) 98888-1111</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const churchGroup = "5511999999999-12345678@g.us"; // ID fictício do grupo
+
+    function shareVerse() {
+        const text = "📖 *Versículo do Dia:*\n'O Senhor é o meu pastor, nada me faltará.' (Salmos 23:1)\n\nDeus abençoe seu dia!";
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`);
+    }
+
+    function shareInvite() {
+        const text = "📢 *CONVITE ESPECIAL*\nEsperamos por você no culto de hoje às 19:30!\n\nConfirme sua presença:\n✅ SIM\n❌ NÃO\n❓ TALVEZ";
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`);
+    }
+
+    function shareWelcome() {
+        const text = "🌟 *SEJA BEM-VINDO!*\nFicamos muito felizes com sua visita hoje. Queremos te conhecer melhor!";
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`);
+    }
+</script>
+
+</body>
+</html>
